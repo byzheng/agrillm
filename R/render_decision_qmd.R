@@ -11,17 +11,22 @@
 #' @return Invisible NULL. The function is called for its side effect of rendering the QMD file.
 #' 
 #' @examples
+#' # Requires Quarto; PDF rendering also requires a LaTeX installation.
 #' \dontrun{
+#' qmd_file <- tempfile(fileext = ".qmd")
+#' writeLines(c("---", "title: Decision Report", "---", "", "A short report."), qmd_file)
+#'
 #' # Render a QMD file to HTML (default)
-#' render_decision_qmd("path/to/decision_report.qmd")
+#' render_decision_qmd(qmd_file)
 #' 
 #' # Render to PDF format
-#' render_decision_qmd("path/to/decision_report.qmd", output_format = "pdf")
+#' render_decision_qmd(qmd_file, output_format = "pdf", to = "pdf")
 #' 
 #' # Render to Word with custom output file name
 #' render_decision_qmd(
-#'   "path/to/decision_report.qmd",
+#'   qmd_file,
 #'   output_format = "docx",
+#'   to = "docx",
 #'   output_file = "my_report.docx"
 #' )
 #' }

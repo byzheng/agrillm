@@ -10,11 +10,13 @@
 #' @return A modified APSIM model object with the replacement soil node.
 #'
 #' @examples
-#' \dontrun{
 #' apsimx_path <- system.file("examples", "wheat.apsimx", package = "agrillm")
 #' apsimx <- rapsimng::read_apsimx(apsimx_path)
-#' updated <- apply_soil(apsimx, apsimx_path)
-#' }
+#' soil_path <- tempfile(fileext = ".apsimx")
+#' soil <- rapsimng::search_path(apsimx, "[Soil]")$node
+#' rapsimng::write_apsimx(soil, soil_path)
+#' updated <- apply_soil(apsimx, soil_path)
+#' unlink(soil_path)
 #'
 #' @export
 apply_soil <- function(apsimx, file) {

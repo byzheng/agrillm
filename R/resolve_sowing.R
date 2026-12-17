@@ -7,10 +7,14 @@
 #' @param use_cache Logical. Whether to use caching for AI responses. Default: TRUE.
 #' @return A list with fields: type, start, end, shift, source, raw_input, assumptions. If not resolvable, type is "unknown".
 #' @examples
-#' # Example with AI backend configured:
-#' # resolve_sowing("early May")
-#' # resolve_sowing("mid June")
-#' # resolve_sowing("unknown phrase")
+#' resolve_sowing("early May", use_ai = FALSE)
+#'
+#' # Example with an Azure AI backend configured:
+#' \dontrun{
+#' resolve_sowing("early May")
+#' resolve_sowing("mid June")
+#' resolve_sowing("unknown phrase")
+#' }
 #' @export
 resolve_sowing <- function(sowing_input, use_ai = TRUE, use_cache = TRUE) {
     stopifnot(is.logical(use_ai), length(use_ai) == 1)

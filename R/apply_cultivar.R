@@ -15,13 +15,11 @@
 #' @return A modified APSIM model object with updated cultivar permutations.
 #'
 #' @examples
-#' \dontrun{
 #' apsimx_path <- system.file("examples", "wheat.apsimx", package = "agrillm")
 #' apsimx <- rapsimng::read_apsimx(apsimx_path)
 #' cultivar <- list(cultivar = "scepter")
 #' updated <- apply_cultivar(apsimx, crop = "wheat", cultivar = cultivar)
 #' attr(updated, "agrillm")$cultivar
-#' }
 #'
 #' @seealso [resolve_cultivar()]
 #' @export

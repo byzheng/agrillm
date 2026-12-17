@@ -44,12 +44,12 @@ assumptions = NULL
 )
 }
 \examples{
-\dontrun{
 # Resolve a cultivar with direct match
 cultivar_db <- data.frame(name = c("scepter", "scout", "gregory"), stringsAsFactors = FALSE)
 result <- resolve_cultivar("scepter", "wheat", cultivar_db, use_ai = FALSE)
 
-# Resolve with AI fallback for unknown cultivar
+# Resolve with AI fallback for unknown cultivar using a configured Azure backend
+\dontrun{
 result <- resolve_cultivar("some local variety", "wheat", cultivar_db, use_ai = TRUE)
 }
 }

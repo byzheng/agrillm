@@ -38,6 +38,8 @@ This function generates a Quarto (.qmd) report based on the provided decision co
 The generated QMD report will be saved to the specified file path. The function ensures that the AI-generated content adheres to strict constraints, relying solely on the provided decision context and summary data without introducing new assumptions or calculations.
 }
 \examples{
+# Requires a configured Azure AI backend and an APSIM simulation with
+# a HarvestReport table. Replace the path with your simulation file.
 \dontrun{
 # Generate a cultivar suitability report
 decisions <- list(

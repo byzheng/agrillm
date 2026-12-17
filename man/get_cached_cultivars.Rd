@@ -19,9 +19,17 @@ Get cached cultivar definitions for a crop
 This function retrieves cultivar definitions that were previously cached by \code{cache_apsim_cultivars()}. If no cached cultivars are found for the specified crop, an error is raised. Users should run \code{cache_apsim_cultivars()} with appropriate APSIM resources before calling this function.
 }
 \examples{
-\dontrun{
+old_cache_dir <- agrillm_options$get("cache_dir")
+cache_dir <- tempfile("agrillm-cache-")
+dir.create(file.path(cache_dir, "cultivars"), recursive = TRUE)
+saveRDS(data.frame(name = c("Scepter", "Mace")),
+        file.path(cache_dir, "cultivars", "wheat_cultivars.rds"))
+agrillm_options$set(cache_dir = cache_dir)
 get_cached_cultivars("wheat")
-}
+agrillm_options$set(cache_dir = old_cache_dir)
+unlink(file.path(cache_dir, "cultivars", "wheat_cultivars.rds"))
+unlink(file.path(cache_dir, "cultivars"))
+unlink(cache_dir)
 }
 \seealso{
 \code{\link{cache_apsim_cultivars}}

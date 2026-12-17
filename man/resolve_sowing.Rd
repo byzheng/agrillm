@@ -20,8 +20,12 @@ A list with fields: type, start, end, shift, source, raw_input, assumptions. If 
 This function attempts to interpret a farmer's free-text description of a sowing window using a combination of deterministic rules and an LLM fallback (only AI is implemented now). It returns a structured sowing window with start/end dates and any assumptions made.
 }
 \examples{
-# Example with AI backend configured:
-# resolve_sowing("early May")
-# resolve_sowing("mid June")
-# resolve_sowing("unknown phrase")
+resolve_sowing("early May", use_ai = FALSE)
+
+# Example with an Azure AI backend configured:
+\dontrun{
+resolve_sowing("early May")
+resolve_sowing("mid June")
+resolve_sowing("unknown phrase")
+}
 }

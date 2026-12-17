@@ -24,10 +24,12 @@
 #' @examples
 #' resolve_crop("wheat")
 #' resolve_crop("Winter Wheat")
-#' # resolve_crop("unknown crop", use_ai = FALSE) # should error
+#' resolve_crop("unknown crop", use_ai = FALSE) # Returns unknown with a warning
 #' 
-#' # With AI fallback (if configured)
-#' # resolve_crop("unknown crop", use_ai = TRUE)
+#' # With an Azure AI backend configured
+#' \dontrun{
+#' resolve_crop("unknown crop", use_ai = TRUE)
+#' }
 #' 
 #' @export
 resolve_crop <- function(crop_input, use_ai = TRUE, use_cache = TRUE) {

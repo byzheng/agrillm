@@ -8,10 +8,14 @@
 #' @param use_cache Logical. Whether to use caching for AI responses. Default: TRUE
 #' @return A list with fields: type (decision category), year_start, year_end, source (resolution method), raw_input, assumptions. If the input cannot be resolved, type will be "unknown".
 #' @examples
-#' # With AI fallback enabled:
-#' # resolve_decision("What about sowing time choice?")
-#' # resolve_decision("I'm thinking about cultivar choice for the next season.")
-#' # resolve_decision("How does the yield risk assessment look?")
+#' resolve_decision("What about sowing time choice?", use_ai = FALSE)
+#'
+#' # With an Azure AI backend configured:
+#' \dontrun{
+#' resolve_decision("What about sowing time choice?")
+#' resolve_decision("I'm thinking about cultivar choice for the next season.")
+#' resolve_decision("How does the yield risk assessment look?")
+#' }
 #' 
 #' @export
 resolve_decision <- function(decision_input, use_ai = TRUE, use_cache = TRUE) {

@@ -10,12 +10,10 @@
 #' @return A modified APSIM model object with updated weather file reference.
 #'
 #' @examples
-#' \dontrun{
 #' apsimx_path <- system.file("examples", "wheat.apsimx", package = "agrillm")
 #' met_path <- system.file("examples", "wagga.met", package = "agrillm")
 #' apsimx <- rapsimng::read_apsimx(apsimx_path)
 #' updated <- apply_weather(apsimx, met_path)
-#' }
 #'
 #' @export
 apply_weather <- function(apsimx, file) {

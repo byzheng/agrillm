@@ -34,6 +34,7 @@ The response from the LLM backend (typically a tidyllm response object).
 Unified LLM chat interface for agrillm
 }
 \examples{
+# Requires a configured Azure AI backend and credentials.
 \dontrun{
 # Send a prompt to the configured LLM (Azure OpenAI by default)
 response <- llm_chat("What are the advantages of early sowing?")

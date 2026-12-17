@@ -17,13 +17,11 @@
 #'   the applied value and assumptions.
 #'
 #' @examples
-#' \dontrun{
 #' apsimx_path <- system.file("examples", "wheat.apsimx", package = "agrillm")
 #' apsimx <- rapsimng::read_apsimx(apsimx_path)
 #' soil_n <- resolve_soil_nitrogen("50 kg/ha", use_ai = FALSE)
 #' updated <- apply_soil_nitrogen(apsimx, soil_n)
 #' attr(updated, "agrillm")$soil_nitrogen
-#' }
 #'
 #' @seealso [resolve_soil_nitrogen()], [distribute_soil_n()]
 #' @export

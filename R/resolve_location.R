@@ -16,11 +16,11 @@
 #'   assumptions (any assumptions made during resolution).
 #' 
 #' @examples
-#' \dontrun{
 #' # Resolve location from explicit coordinates
 #' result <- resolve_location(latitude = -35.1, longitude = 147.4, location_input = "Wagga Wagga")
 #' 
-#' # Resolve location from text description using AI
+#' # Resolve location from text description using a configured Azure AI backend
+#' \dontrun{
 #' result <- resolve_location("Wagga Wagga, NSW", use_ai = TRUE)
 #' }
 #' @export

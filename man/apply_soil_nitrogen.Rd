@@ -27,13 +27,11 @@ applied evidence is attached to the returned object in the
 \code{agrillm} attribute under \code{soil_nitrogen}.
 }
 \examples{
-\dontrun{
 apsimx_path <- system.file("examples", "wheat.apsimx", package = "agrillm")
 apsimx <- rapsimng::read_apsimx(apsimx_path)
 soil_n <- resolve_soil_nitrogen("50 kg/ha", use_ai = FALSE)
 updated <- apply_soil_nitrogen(apsimx, soil_n)
 attr(updated, "agrillm")$soil_nitrogen
-}
 
 }
 \seealso{

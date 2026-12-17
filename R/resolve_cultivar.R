@@ -22,12 +22,12 @@
 #' @param use_cache Logical. Whether to use caching for AI responses.
 #' @return A list with fields: cultivar (resolved cultivar name or "unknown"), source (resolution method), raw_input (original input), and assumptions (any assumptions made during resolution).
 #' @examples
-#' \dontrun{
 #' # Resolve a cultivar with direct match
 #' cultivar_db <- data.frame(name = c("scepter", "scout", "gregory"), stringsAsFactors = FALSE)
 #' result <- resolve_cultivar("scepter", "wheat", cultivar_db, use_ai = FALSE)
 #' 
-#' # Resolve with AI fallback for unknown cultivar
+#' # Resolve with AI fallback for unknown cultivar using a configured Azure backend
+#' \dontrun{
 #' result <- resolve_cultivar("some local variety", "wheat", cultivar_db, use_ai = TRUE)
 #' }
 #' @export
@@ -171,6 +171,7 @@ Example output format:
 #' @return Invisibly returns the cache directory used to store cultivar files.
 #'
 #' @examples
+#' # Supply an authorised APSIM resource URL at a specific commit.
 #' \dontrun{
 #' cache_apsim_cultivars(
 #'   apsim_resources_dir =
@@ -259,9 +260,17 @@ cache_apsim_cultivars <- function(
 #' @return A list of cultivar definitions previously cached by \code{cache_apsim_cultivars()}.
 #' @details This function retrieves cultivar definitions that were previously cached by \code{cache_apsim_cultivars()}. If no cached cultivars are found for the specified crop, an error is raised. Users should run \code{cache_apsim_cultivars()} with appropriate APSIM resources before calling this function.
 #' @examples
-#' \dontrun{
+#' old_cache_dir <- agrillm_options$get("cache_dir")
+#' cache_dir <- tempfile("agrillm-cache-")
+#' dir.create(file.path(cache_dir, "cultivars"), recursive = TRUE)
+#' saveRDS(data.frame(name = c("Scepter", "Mace")),
+#'         file.path(cache_dir, "cultivars", "wheat_cultivars.rds"))
+#' agrillm_options$set(cache_dir = cache_dir)
 #' get_cached_cultivars("wheat")
-#' }
+#' agrillm_options$set(cache_dir = old_cache_dir)
+#' unlink(file.path(cache_dir, "cultivars", "wheat_cultivars.rds"))
+#' unlink(file.path(cache_dir, "cultivars"))
+#' unlink(cache_dir)
 #' @seealso \code{\link{cache_apsim_cultivars}}
 #' @export
 get_cached_cultivars <- function(crop) {

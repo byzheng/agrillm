@@ -34,9 +34,9 @@ The response from Azure OpenAI chat.
 High-level function to call Azure OpenAI chat using tidyllm
 }
 \examples{
+# Requires a configured Azure OpenAI deployment and credentials.
 \dontrun{
-msg <- llm_message("Test prompt")
-response <- azure_chat(msg)
+response <- azure_chat("Test prompt")
 print(response)
 }
 }

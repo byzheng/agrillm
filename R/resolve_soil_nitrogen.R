@@ -6,11 +6,9 @@
 #' @return A list with fields: type ("measured", "categorical", "unknown"), value (numeric if measured), status (categorical if categorical), unit, source, raw_input, assumptions.
 #' @examples
 #' 
-#' \dontrun{
-#' resolve_soil_nitrogen("low")
-#' resolve_soil_nitrogen("50 kg/ha")
-#' resolve_soil_nitrogen("not sure")
-#' }
+#' resolve_soil_nitrogen("low", use_ai = FALSE)
+#' resolve_soil_nitrogen("50 kg/ha", use_ai = FALSE)
+#' resolve_soil_nitrogen("not sure", use_ai = FALSE)
 #' @export
 resolve_soil_nitrogen <- function(soil_n_input, use_ai = TRUE, use_cache = TRUE) {
     stopifnot(is.logical(use_ai), length(use_ai) == 1) 

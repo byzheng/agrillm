@@ -25,13 +25,11 @@ missing or unknown, the function falls back to a built-in generic cultivar
 list and records that assumption under \code{attr(x, "agrillm")$cultivar}.
 }
 \examples{
-\dontrun{
 apsimx_path <- system.file("examples", "wheat.apsimx", package = "agrillm")
 apsimx <- rapsimng::read_apsimx(apsimx_path)
 cultivar <- list(cultivar = "scepter")
 updated <- apply_cultivar(apsimx, crop = "wheat", cultivar = cultivar)
 attr(updated, "agrillm")$cultivar
-}
 
 }
 \seealso{

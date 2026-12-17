@@ -14,13 +14,11 @@
 #' @return A modified APSIM model object with updated sowing permutations.
 #'
 #' @examples
-#' \dontrun{
 #' apsimx_path <- system.file("examples", "wheat.apsimx", package = "agrillm")
 #' apsimx <- rapsimng::read_apsimx(apsimx_path)
 #' sowing <- list(start = "01-may", end = "07-may")
 #' updated <- apply_sowing(apsimx, sowing)
 #' attr(updated, "agrillm")$sowing
-#' }
 #'
 #' @seealso [resolve_sowing()]
 #' @export

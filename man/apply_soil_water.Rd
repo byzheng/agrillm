@@ -25,13 +25,11 @@ is supplied, the function calculates layer initial water contents between
 under \code{attr(x, "agrillm")$soil_water}.
 }
 \examples{
-\dontrun{
 apsimx_path <- system.file("examples", "wheat.apsimx", package = "agrillm")
 apsimx <- rapsimng::read_apsimx(apsimx_path)
-water <- resolve_soil_water("profile about half full", use_ai = FALSE)
+water <- list(fraction = 0.5)
 updated <- apply_soil_water(apsimx, water)
 attr(updated, "agrillm")$soil_water
-}
 
 }
 \seealso{

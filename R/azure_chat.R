@@ -22,9 +22,9 @@
 #' @return The response from Azure OpenAI chat.
 #' @export
 #' @examples
+#' # Requires a configured Azure OpenAI deployment and credentials.
 #' \dontrun{
-#' msg <- llm_message("Test prompt")
-#' response <- azure_chat(msg)
+#' response <- azure_chat("Test prompt")
 #' print(response)
 #' }
 azure_chat <- function(message, use_cache = FALSE, persist_cache = TRUE, cache_path = NULL, ...) {

@@ -36,7 +36,7 @@ assumptions = NULL
 )
 }
 \examples{
-# Example with AI backend configured:
+# Example with an Azure AI backend configured:
 \dontrun{
 resolve_soil_water("PAWC about 100mm, full profile")
 resolve_soil_water("profile about half full")

@@ -12,12 +12,10 @@
 #' @return A modified APSIM model object with updated clock settings.
 #'
 #' @examples
-#' \dontrun{
 #' apsimx_path <- system.file("examples", "wheat.apsimx", package = "agrillm")
 #' apsimx <- rapsimng::read_apsimx(apsimx_path)
 #' updated <- apply_clock(apsimx, start = "2012-01-01T00:00:00", end = "2013-12-31T00:00:00")
 #' attr(updated, "agrillm")$clock
-#' }
 #'
 #' @export
 apply_clock <- function(

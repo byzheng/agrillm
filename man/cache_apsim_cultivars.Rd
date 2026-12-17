@@ -55,6 +55,7 @@ resources using a specific commit hash rather than a moving branch
 (e.g. \code{refs/heads/master}).
 }
 \examples{
+# Supply an authorised APSIM resource URL at a specific commit.
 \dontrun{
 cache_apsim_cultivars(
   apsim_resources_dir =

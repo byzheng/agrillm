@@ -15,6 +15,8 @@
 #' @return Character scalar path to the written output QMD file.
 #' 
 #' @examples
+#' # Requires a configured Azure AI backend and an APSIM simulation with
+#' # a HarvestReport table. Replace the path with your simulation file.
 #' \dontrun{
 #' # Generate a cultivar suitability report
 #' decisions <- list(

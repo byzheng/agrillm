@@ -22,7 +22,7 @@
 #' @return A list with fields: type, pawc_mm, fraction, status,
 #' source, raw_input, assumptions. If not resolvable, type is "unknown".
 #' @examples
-#' # Example with AI backend configured:
+#' # Example with an Azure AI backend configured:
 #' \dontrun{
 #' resolve_soil_water("PAWC about 100mm, full profile")
 #' resolve_soil_water("profile about half full")

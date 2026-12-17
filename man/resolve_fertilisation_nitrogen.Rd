@@ -21,9 +21,7 @@ Resolve fertilisation nitrogen input
 }
 \examples{
 
-\dontrun{
-resolve_fertilisation_nitrogen("low")
-resolve_fertilisation_nitrogen("50 kg/ha")
-resolve_fertilisation_nitrogen("not sure")
-}
+resolve_fertilisation_nitrogen("low", use_ai = FALSE)
+resolve_fertilisation_nitrogen("50 kg/ha", use_ai = FALSE)
+resolve_fertilisation_nitrogen("not sure", use_ai = FALSE)
 }

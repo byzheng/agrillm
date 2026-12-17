@@ -18,11 +18,9 @@
 #' @return Character scalar path to the written output APSIM file.
 #'
 #' @examples
-#' \dontrun{
 #' decisions <- list(
 #'   location = list(evidence = list(
-#'     weather = list(file = system.file("examples", "wagga.met", package = "agrillm")),
-#'     soil = list(file = "path/to/soil.apsimx")
+#'     weather = list(file = system.file("examples", "wagga.met", package = "agrillm"))
 #'   )),
 #'   crop = list(crop = "wheat"),
 #'   cultivar = list(cultivar = "scepter"),
@@ -32,13 +30,14 @@
 #'   fert_nitrogen = list(value = 80)
 #' )
 #'
+#' output_file <- tempfile(fileext = ".apsimx")
 #' prepare_apsimx(
 #'   decisions = decisions,
 #'   template_file = system.file("examples", "wheat.apsimx", package = "agrillm"),
-#'   output_file = tempfile(fileext = ".apsimx"),
+#'   output_file = output_file,
 #'   overwrite = TRUE
 #' )
-#' }
+#' unlink(output_file)
 #'
 #' @export
 prepare_apsimx <- function(

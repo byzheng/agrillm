@@ -21,9 +21,7 @@ Resolve soil nitrogen input
 }
 \examples{
 
-\dontrun{
-resolve_soil_nitrogen("low")
-resolve_soil_nitrogen("50 kg/ha")
-resolve_soil_nitrogen("not sure")
-}
+resolve_soil_nitrogen("low", use_ai = FALSE)
+resolve_soil_nitrogen("50 kg/ha", use_ai = FALSE)
+resolve_soil_nitrogen("not sure", use_ai = FALSE)
 }

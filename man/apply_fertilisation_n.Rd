@@ -23,13 +23,11 @@ is retained. Applied evidence is stored under
 \code{attr(x, "agrillm")$fertilisation_n}.
 }
 \examples{
-\dontrun{
 apsimx_path <- system.file("examples", "wheat.apsimx", package = "agrillm")
 apsimx <- rapsimng::read_apsimx(apsimx_path)
 fert_n <- list(value = 80)
 updated <- apply_fertilisation_n(apsimx, fert_n)
 attr(updated, "agrillm")$fertilisation_n
-}
 
 }
 \seealso{
